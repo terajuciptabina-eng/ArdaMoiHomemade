@@ -25,6 +25,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Download local magazine photos
+        run: |
+          mkdir -p assets/magazine
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://www.elmundoeats.com/wp-content/uploads/2024/04/Nasi-goreng-kampung-or-village-style-fried-rice.jpg" --output assets/magazine/nasi-goreng-kampung.jpg
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://static.wixstatic.com/media/420f35_e7f0250c81a14c3c95d8463365ab3946~mv2.png/v1/fill/w_551,h_551,al_c,q_85,enc_avif,quality_auto/420f35_e7f0250c81a14c3c95d8463365ab3946~mv2.png" --output assets/magazine/puding-karamel.jpg
+          file assets/magazine/nasi-goreng-kampung.jpg assets/magazine/puding-karamel.jpg
+          test "$(file -b --mime-type assets/magazine/nasi-goreng-kampung.jpg | cut -d/ -f1)" = "image"
+          test "$(file -b --mime-type assets/magazine/puding-karamel.jpg | cut -d/ -f1)" = "image"
       - name: Generate A4 magazine PDF
         run: |
           sudo apt-get update
