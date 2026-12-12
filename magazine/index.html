@@ -13,12 +13,14 @@
 @media(max-width:800px){
   .magazine{padding:8px 0 24px}
   .page{
-    width:calc(100% - 16px);height:auto;min-height:0;aspect-ratio:210/297;
+    width:calc(100% - 16px);height:auto;min-height:calc((100vw - 16px)*1.414);
+    aspect-ratio:auto;overflow:visible;
     margin:0 auto 10px;padding:8%;box-shadow:0 4px 16px #16251c18;
   }
   .running{top:3%;left:8%;right:8%;font-size:clamp(6px,1.65vw,7.5pt);letter-spacing:.1em}
   .folio{bottom:2.6%;left:8%;right:8%;font-size:clamp(6px,1.6vw,8pt)}
   .kicker{font-size:clamp(6px,1.7vw,8pt)}
+  .cover{min-height:calc((100vw - 16px)*1.414)}
   .cover-copy{padding:10%}
   .cover-brand{font-size:clamp(25px,8vw,49pt)}
   .cover-sub{font-size:clamp(6px,1.8vw,9pt);letter-spacing:.2em}
@@ -42,7 +44,7 @@
   .recipe-meta{gap:2%;margin:4% 0}
   .meta-box{min-width:0;flex:1;padding:3%;font-size:clamp(6px,1.5vw,8pt)}
   .meta-box b{font-size:clamp(7px,1.8vw,10pt)}
-  .hero-dish{height:auto;aspect-ratio:1.15;object-fit:cover;margin-top:2%}
+  .hero-dish{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1.15;object-fit:cover;margin-top:2%}
   .detail-grid{grid-template-columns:1fr 1.08fr;gap:4%;margin-top:7%}
   .ingredients{padding:5%}
   .detail-title{font-size:clamp(17px,4.5vw,25pt);margin:2% 0 5%}
@@ -51,12 +53,13 @@
   .detail-note{font-size:clamp(6px,1.5vw,8pt)}
   .video-card{margin-top:4%;padding:4%;font-size:clamp(6px,1.6vw,9pt);gap:3%}
   .video-card a{font-size:clamp(6px,1.6vw,9pt)}
+  .image-credit{font-size:7px;line-height:1.35;color:#737c73;margin:2mm 0 0}
   .closing-mark{font-size:clamp(30px,9vw,52pt)}
   .closing p{font-size:clamp(10px,3vw,13pt)}
   .closing small{margin-top:10%;font-size:clamp(6px,1.7vw,8pt)}
 }
 @media(max-width:420px){
-  .page{padding:7%}
+  .page{width:calc(100% - 16px);padding:7%;min-height:calc((100vw - 16px)*1.414)}
   .running{left:7%;right:7%}
   .folio{left:7%;right:7%}
   .toc-item{font-size:clamp(11px,3.3vw,14px)}
@@ -140,7 +143,7 @@
 <section class="page">
 <div class="running"><span>ARDA MOI · HOMEMADE</span><span>KOLEKSI RESEPI</span></div>
 <div class="recipe-head"><div class="kicker">05 · Lauk-pauk</div><h1>Lala Masak Sambal</h1><p class="recipe-desc">Lala segar dimasak bersama sambal tumis yang pedas, wangi dan sedikit manis — sedap dinikmati dengan nasi panas.</p><div class="recipe-meta"><div class="meta-box">MASA MEMASAK<b>30 min</b></div><div class="meta-box">HIDANGAN<b>3–4 orang</b></div><div class="meta-box">TAHAP<b>Mudah</b></div></div></div>
-<img class="hero-dish" src="https://cookpad.com/my/step_attachment/images/871a6fe045497adc?image_region_id=70" alt="Lala Masak Sambal">
+<img class="hero-dish" src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Kam_Heong_Lala.jpg" alt="Hidangan lala tumis bersambal, foto Mdsheth1986, Wikimedia Commons"><p class="image-credit">Foto: Mdsheth1986 / Wikimedia Commons · CC BY-SA 4.0</p>
 <div class="folio"><span>ARDA MOI · HOMEMADE</span><span>12</span></div>
 </section>
 <section class="page">
