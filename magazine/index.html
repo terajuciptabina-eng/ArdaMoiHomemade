@@ -10,7 +10,60 @@
 <style>
 :root{--green:#183c2e;--green2:#28533f;--cream:#f7f4eb;--paper:#fffdf8;--gold:#d9a64a;--ink:#203027;--muted:#737c73;--line:#e8e5da}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#dcded7;color:var(--ink);font-family:"DM Sans",sans-serif}.toolbar{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:12px;padding:12px;background:#102c21;color:white}.toolbar button,.toolbar a{border:1px solid #789080;background:transparent;color:white;padding:9px 15px;border-radius:30px;text-decoration:none;font:600 12px "DM Sans"}.toolbar button.primary{background:var(--gold);border-color:var(--gold);color:#183c2e}.magazine{padding:24px 0 60px}.page{width:210mm;height:297mm;margin:0 auto 22px;background:var(--paper);position:relative;overflow:hidden;padding:17mm 17mm 18mm;box-shadow:0 8px 30px #16251c20;page-break-after:always;break-after:page}.page:last-child{page-break-after:auto;break-after:auto}.running{position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;align-items:center;color:#8a907f;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase}.folio{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;color:#899083;font-size:8pt}.kicker{font-size:8pt;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#a27424}.serif{font-family:"Playfair Display",serif}.cover{padding:0;background:var(--green);color:white}.cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10281c99 0%,#10281c12 38%,#10281ce8 100%)}.cover-copy{position:absolute;z-index:2;inset:0;padding:20mm 18mm;display:flex;flex-direction:column;align-items:flex-start}.cover-brand{font:800 49pt/1 "Playfair Display",serif;letter-spacing:.08em;margin-top:10mm}.cover-sub{font-size:9pt;letter-spacing:.35em;margin-top:5mm;color:#f0d59e}.cover-rule{width:35mm;border-top:1px solid var(--gold);margin:12mm 0 8mm}.cover-title{font:700 35pt/1.05 "Playfair Display",serif;max-width:155mm;margin:0}.cover-bottom{margin-top:auto;display:flex;width:100%;justify-content:space-between;align-items:end;border-top:1px solid #ffffff66;padding-top:7mm;font-size:8pt;letter-spacing:.12em}.cover-date{font:600 11pt "DM Sans";color:#f0d59e}.contents-title{font:700 34pt "Playfair Display",serif;color:var(--green);margin:20mm 0 10mm}.toc-list{display:grid;grid-template-columns:1fr 14mm;gap:0 8mm}.toc-item{padding:7mm 0;border-bottom:1px solid var(--line);font:600 17pt "Playfair Display",serif;color:var(--green)}.toc-no{padding:7mm 0;border-bottom:1px solid var(--line);text-align:right;color:#a27424;font-size:10pt}.intro-layout{display:grid;grid-template-columns:1fr 1fr;gap:9mm;align-items:center;height:100%}.intro-layout img{width:100%;height:190mm;object-fit:cover;border-radius:2mm}.intro-copy h1{font:700 34pt/1.1 "Playfair Display",serif;color:var(--green);margin:8mm 0}.intro-copy p{font-size:11pt;line-height:1.85;color:#536057}.recipe-head{margin-top:17mm}.recipe-head h1{font:700 34pt/1.05 "Playfair Display",serif;color:var(--green);margin:5mm 0 3mm}.recipe-desc{font-size:10pt;line-height:1.7;color:var(--muted);max-width:145mm}.recipe-meta{display:flex;gap:5mm;margin:7mm 0}.meta-box{background:var(--cream);padding:4mm 5mm;min-width:35mm;font-size:8pt;color:#697368}.meta-box b{display:block;color:var(--green);font-size:10pt;margin-top:1mm}.hero-dish{width:100%;height:142mm;object-fit:cover;margin-top:3mm}.spread-tag{position:absolute;right:17mm;top:20mm;font-size:8pt;color:#a27424;letter-spacing:.15em}.detail-title{font:700 25pt "Playfair Display",serif;color:var(--green);margin:3mm 0 6mm}.detail-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12mm;margin-top:16mm}.ingredients{background:var(--cream);padding:8mm}.ingredients ul{padding-left:5mm;margin:0}.ingredients li,.method li{font-size:9.5pt;line-height:1.7;margin:0 0 3mm;color:#465349}.method ol{padding-left:6mm;margin:0}.method li{margin-bottom:5mm}.detail-note{font-size:8pt;color:var(--muted);margin-top:8mm}.video-card{margin-top:7mm;background:var(--green);color:white;padding:6mm;display:flex;justify-content:space-between;align-items:center}.video-card a{color:#f1d28f;font-size:9pt;overflow-wrap:anywhere}.closing{background:var(--green);color:white;display:flex;align-items:center;justify-content:center;text-align:center}.closing-inner{max-width:145mm}.closing-mark{font:800 52pt "Playfair Display",serif;letter-spacing:.12em}.closing-rule{width:30mm;border-top:1px solid var(--gold);margin:10mm auto}.closing p{font:500 13pt/1.7 "Playfair Display",serif;color:#e6eadf}.closing small{display:block;margin-top:20mm;color:#d9a64a;letter-spacing:.2em;font-size:8pt}
-@media(max-width:800px){.magazine{padding:10px}.page{width:100%;height:auto;min-height:unset;aspect-ratio:210/297;margin-bottom:12px;padding:8%}.running{top:3%;left:8%;right:8%}.folio{bottom:3%;left:8%;right:8%}.cover-copy{padding:10%}.cover-brand{font-size:clamp(25px,8vw,49pt)}.cover-title{font-size:clamp(22px,6vw,35pt)}.intro-layout{gap:4%}.intro-layout img{height:auto;max-height:65vw}.intro-copy h1{font-size:clamp(20px,5vw,34pt)}.intro-copy p{font-size:clamp(8px,2vw,11pt)}.recipe-head h1{font-size:clamp(22px,6vw,34pt)}.hero-dish{height:auto;aspect-ratio:1.15;}.detail-grid{gap:4%;margin-top:8%}.ingredients{padding:5%}.ingredients li,.method li{font-size:clamp(7px,1.8vw,9.5pt);line-height:1.45}.detail-title{font-size:clamp(18px,5vw,25pt)}.meta-box{min-width:0;padding:3%}.contents-title{font-size:clamp(25px,7vw,34pt)}.toc-item{font-size:clamp(13px,4vw,17pt)}}
+@media(max-width:800px){
+  .magazine{padding:8px 0 24px}
+  .page{
+    width:calc(100% - 16px);height:auto;min-height:0;aspect-ratio:210/297;
+    margin:0 auto 10px;padding:8%;box-shadow:0 4px 16px #16251c18;
+  }
+  .running{top:3%;left:8%;right:8%;font-size:clamp(6px,1.65vw,7.5pt);letter-spacing:.1em}
+  .folio{bottom:2.6%;left:8%;right:8%;font-size:clamp(6px,1.6vw,8pt)}
+  .kicker{font-size:clamp(6px,1.7vw,8pt)}
+  .cover-copy{padding:10%}
+  .cover-brand{font-size:clamp(25px,8vw,49pt)}
+  .cover-sub{font-size:clamp(6px,1.8vw,9pt);letter-spacing:.2em}
+  .cover-title{font-size:clamp(22px,6vw,35pt)}
+  .cover-rule{margin:7% 0 5%}
+  .cover-bottom{font-size:clamp(6px,1.7vw,8pt)}
+  .cover-date{font-size:clamp(8px,2.3vw,11pt)}
+  .page:nth-child(2)>.kicker{margin-top:11% !important}
+  .contents-title{font-size:clamp(25px,7vw,34pt);margin:7% 0 5%}
+  .toc-list{grid-template-columns:minmax(0,1fr) 15%;column-gap:4%}
+  .toc-item,.toc-no{padding:3.1% 0}
+  .toc-item{font-size:clamp(12px,3.5vw,17pt);line-height:1.2}
+  .toc-no{font-size:clamp(8px,2.3vw,10pt)}
+  .intro-layout{gap:4%;grid-template-columns:1fr 1fr}
+  .intro-layout img{height:auto;max-height:62vw;object-fit:cover}
+  .intro-copy h1{font-size:clamp(20px,5vw,34pt);margin:5% 0}
+  .intro-copy p{font-size:clamp(7px,1.9vw,11pt);line-height:1.55}
+  .recipe-head{margin-top:7%}
+  .recipe-head h1{font-size:clamp(22px,6vw,34pt);margin:3% 0}
+  .recipe-desc{font-size:clamp(7px,1.9vw,10pt);line-height:1.45}
+  .recipe-meta{gap:2%;margin:4% 0}
+  .meta-box{min-width:0;flex:1;padding:3%;font-size:clamp(6px,1.5vw,8pt)}
+  .meta-box b{font-size:clamp(7px,1.8vw,10pt)}
+  .hero-dish{height:auto;aspect-ratio:1.15;object-fit:cover;margin-top:2%}
+  .detail-grid{grid-template-columns:1fr 1.08fr;gap:4%;margin-top:7%}
+  .ingredients{padding:5%}
+  .detail-title{font-size:clamp(17px,4.5vw,25pt);margin:2% 0 5%}
+  .ingredients ul,.method ol{padding-left:1.15em}
+  .ingredients li,.method li{font-size:clamp(7px,1.75vw,9.5pt);line-height:1.38;margin-bottom:2.2%}
+  .detail-note{font-size:clamp(6px,1.5vw,8pt)}
+  .video-card{margin-top:4%;padding:4%;font-size:clamp(6px,1.6vw,9pt);gap:3%}
+  .video-card a{font-size:clamp(6px,1.6vw,9pt)}
+  .closing-mark{font-size:clamp(30px,9vw,52pt)}
+  .closing p{font-size:clamp(10px,3vw,13pt)}
+  .closing small{margin-top:10%;font-size:clamp(6px,1.7vw,8pt)}
+}
+@media(max-width:420px){
+  .page{padding:7%}
+  .running{left:7%;right:7%}
+  .folio{left:7%;right:7%}
+  .toc-item{font-size:clamp(11px,3.3vw,14px)}
+  .detail-grid{gap:3%;grid-template-columns:1fr 1.05fr}
+  .ingredients li,.method li{font-size:7px;line-height:1.32}
+  .detail-title{font-size:17px}
+}
 @media print{@page{size:A4;margin:0}body{background:white}.toolbar{display:none}.magazine{padding:0}.page{margin:0;width:210mm;height:297mm;box-shadow:none;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}a{color:inherit}}
 </style>
 </head>
