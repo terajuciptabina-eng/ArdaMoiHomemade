@@ -72,6 +72,7 @@
 
 @media print{
   @page{size:A4 portrait;margin:0}
+  /* iOS print preview may retain US Letter despite @page A4. Scale each A4 page to fit Letter height without splitting it. */
   html,body{
     width:210mm!important;min-width:210mm!important;
     margin:0!important;padding:0!important;background:#fff!important;
@@ -86,6 +87,7 @@
   .page{
     display:block!important;position:relative!important;
     width:210mm!important;height:297mm!important;min-height:297mm!important;
+    zoom:.94!important;break-inside:avoid!important;page-break-inside:avoid!important;
     max-width:none!important;margin:0!important;padding:17mm 17mm 18mm!important;
     overflow:hidden!important;aspect-ratio:auto!important;
     border:0!important;border-radius:0!important;box-shadow:none!important;
