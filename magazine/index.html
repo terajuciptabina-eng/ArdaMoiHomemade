@@ -70,7 +70,57 @@
   .detail-title{font-size:17px}
 }
 
-@media print{@page{size:A4;margin:0}body{background:white}.toolbar{display:none}.magazine{padding:0}.page{margin:0;width:210mm;height:297mm;box-shadow:none;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}a{color:inherit}}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{
+    width:210mm!important;min-width:210mm!important;
+    margin:0!important;padding:0!important;background:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  *{
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+    box-sizing:border-box!important;
+  }
+  .toolbar{display:none!important}
+  .magazine{display:block!important;width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
+  .page{
+    display:block!important;position:relative!important;
+    width:210mm!important;height:297mm!important;min-height:297mm!important;
+    max-width:none!important;margin:0!important;padding:17mm 17mm 18mm!important;
+    overflow:hidden!important;aspect-ratio:auto!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    break-after:page!important;page-break-after:always!important;
+  }
+  .page:last-child{break-after:auto!important;page-break-after:auto!important}
+  .page.cover,.page.closing{padding:0!important}
+  .running{
+    position:absolute!important;top:9mm!important;left:17mm!important;right:17mm!important;
+    display:flex!important;justify-content:space-between!important;align-items:center!important;
+    margin:0!important;font-size:7.5pt!important;letter-spacing:.14em!important;
+  }
+  .folio{
+    position:absolute!important;bottom:8mm!important;left:17mm!important;right:17mm!important;
+    display:flex!important;justify-content:space-between!important;
+    margin:0!important;padding:0!important;font-size:8pt!important;
+  }
+  .cover-copy{position:absolute!important;inset:0!important;padding:20mm 18mm!important}
+  .intro-layout{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9mm!important;align-items:center!important;height:100%!important}
+  .intro-layout img{width:100%!important;height:190mm!important;max-height:none!important;object-fit:cover!important}
+  .recipe-head{margin-top:17mm!important}
+  .recipe-head h1{font-size:34pt!important}
+  .recipe-desc{font-size:10pt!important;line-height:1.7!important}
+  .recipe-meta{display:flex!important;gap:5mm!important;margin:7mm 0!important}
+  .meta-box{padding:4mm 5mm!important;min-width:35mm!important;font-size:8pt!important}
+  .meta-box b{font-size:10pt!important}
+  .hero-dish{display:block!important;width:100%!important;height:142mm!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;margin-top:3mm!important}
+  .detail-grid{display:grid!important;grid-template-columns:1fr 1.15fr!important;gap:12mm!important;margin-top:16mm!important}
+  .ingredients{padding:8mm!important}
+  .ingredients li,.method li{font-size:9.5pt!important;line-height:1.7!important;margin-bottom:3mm!important}
+  .method li{margin-bottom:5mm!important}
+  .video-card{margin-top:7mm!important;padding:6mm!important}
+  .image-credit{font-size:7pt!important}
+  a{color:inherit!important;text-decoration:none!important}
+}
 </style>
 </head>
 <body>
