@@ -50,19 +50,7 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node scripts/generate-magazine-pdf.mjs
-          pdfinfo magazine/ArdaMoiMagazine-December-2026.pdf | grep -E '^Pages:[[:space:]]+14      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
-          # Persist the generated PDF in the repository as well as the Pages artifact.
-          # This guarantees the published source contains the exact, versioned PDF.
+          pdfinfo magazine/ArdaMoiMagazine-December-2026.pdf | grep -E '^Pages:[[:space:]]+14$'
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add magazine/ArdaMoiMagazine-December-2026.pdf
