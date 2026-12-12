@@ -27,19 +27,12 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Generate A4 magazine PDF
         run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node scripts/generate-magazine-pdf.mjs
-          pdfinfo magazine/ArdaMoiMagazine-December-2026.pdf | grep -E '^Pages:[[:space:]]+14        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
+          pdfinfo magazine/ArdaMoiMagazine-December-2026.pdf | grep -E '^Pages:[[:space:]]+14$'
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
