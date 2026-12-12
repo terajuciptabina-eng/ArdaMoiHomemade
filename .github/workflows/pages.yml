@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,14 +25,24 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Download local magazine photos
+      - name: Download and persist magazine photos
         run: |
           mkdir -p assets/magazine
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://www.ajinomoto.com.my/sites/default/files/content/recipe/image/2021-03/ayam-masak-merah.jpg" --output assets/magazine/ayam-masak-merah.jpg
           curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://www.elmundoeats.com/wp-content/uploads/2024/04/Nasi-goreng-kampung-or-village-style-fried-rice.jpg" --output assets/magazine/nasi-goreng-kampung.jpg
           curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://static.wixstatic.com/media/420f35_e7f0250c81a14c3c95d8463365ab3946~mv2.png/v1/fill/w_551,h_551,al_c,q_85,enc_avif,quality_auto/420f35_e7f0250c81a14c3c95d8463365ab3946~mv2.png" --output assets/magazine/puding-karamel.jpg
-          file assets/magazine/nasi-goreng-kampung.jpg assets/magazine/puding-karamel.jpg
-          test "$(file -b --mime-type assets/magazine/nasi-goreng-kampung.jpg | cut -d/ -f1)" = "image"
-          test "$(file -b --mime-type assets/magazine/puding-karamel.jpg | cut -d/ -f1)" = "image"
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://www.ajinomoto.com.my/sites/default/files/content/recipe/image/2021-03/daging-goreng-kunyit.jpg" --output assets/magazine/daging-goreng-kunyit.jpg
+          curl --fail --location --retry 3 --retry-all-errors --user-agent "Mozilla/5.0" "https://upload.wikimedia.org/wikipedia/commons/f/f1/Kam_Heong_Lala.jpg" --output assets/magazine/lala-masak-sambal.jpg
+          for image in assets/magazine/*.jpg; do
+            test "$(file -b --mime-type "$image" | cut -d/ -f1)" = "image"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/magazine/*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Add permanent local magazine photos"
+            git push
+          fi
       - name: Generate A4 magazine PDF
         run: |
           sudo apt-get update
